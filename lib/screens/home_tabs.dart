@@ -37,15 +37,15 @@ class _HomeTabsState extends State<HomeTabs> {
         backgroundColor: Colors.white,
         foregroundColor: burgundy,
         elevation: 0,
+        centerTitle: true,
         title: Text(
           "ily's",
           style: GoogleFonts.cormorantGaramond(
-            fontSize: 32,
+            fontSize: 34,
             fontWeight: FontWeight.bold,
             color: burgundy,
           ),
         ),
-        centerTitle: true,
       ),
       body: IndexedStack(
         index: _selectedIndex,
@@ -92,14 +92,13 @@ class CoursesTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
-        // HEADER BACKGROUND IMAGE
         Container(
-          height: 210,
+          height: 190,
           width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(8),
             image: const DecorationImage(
               image: AssetImage('assets/images/bg.png'),
               fit: BoxFit.cover,
@@ -108,16 +107,16 @@ class CoursesTab extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(8),
               color: burgundy.withValues(alpha: 0.40),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(
+                const Text(
                   'BEAUTY & SKINCARE ACADEMY',
-                  style: GoogleFonts.lato(
+                  style: TextStyle(
                     fontSize: 11,
                     letterSpacing: 2,
                     fontWeight: FontWeight.bold,
@@ -126,17 +125,17 @@ class CoursesTab extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Discover Your Beauty',
+                  'The Art of Beauty & Care.',
                   style: GoogleFonts.playfairDisplay(
-                    fontSize: 28,
+                    fontSize: 26,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 5),
-                Text(
+                const Text(
                   'Learn, explore, and enhance your skills.',
-                  style: GoogleFonts.lato(
+                  style: TextStyle(
                     fontSize: 13,
                     color: Colors.white,
                   ),
@@ -149,28 +148,47 @@ class CoursesTab extends StatelessWidget {
         const SizedBox(height: 28),
 
         Text(
-          'Explore our courses',
+          'Explore Our Courses',
           style: GoogleFonts.playfairDisplay(
-            fontSize: 27,
-            fontWeight: FontWeight.bold,
+            fontSize: 26,
+            fontWeight: FontWeight.w600,
             color: burgundy,
           ),
         ),
 
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
 
-        Text(
-          'Choose a lesson and discover something new.',
-          style: GoogleFonts.lato(
-            fontSize: 14,
+        const Text(
+          'A collection of beauty and skincare lessons.',
+          style: TextStyle(
+            fontSize: 13,
             color: Colors.black54,
           ),
         ),
 
         const SizedBox(height: 20),
 
-        ...sampleCourses.map(
-          (course) => CourseCard(course: course),
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 780),
+            child: GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: sampleCourses.length,
+              gridDelegate:
+                  const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 18,
+                mainAxisSpacing: 22,
+                mainAxisExtent: 260,
+              ),
+              itemBuilder: (context, index) {
+                return CourseCard(
+                  course: sampleCourses[index],
+                );
+              },
+            ),
+          ),
         ),
       ],
     );
@@ -191,96 +209,77 @@ class CourseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: Colors.white,
-      elevation: 1,
-      margin: const EdgeInsets.only(bottom: 16),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(
-          color: Color(0xFFD5B8B2),
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {
-          context.push('/courses/${course.id}');
-        },
-        child: Row(
-          children: [
-            Image.asset(
-              course.imagePath,
-              height: 125,
-              width: 115,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  height: 125,
-                  width: 115,
-                  color: const Color(0xFFF8F0F1),
-                  child: const Icon(
-                    Icons.image_not_supported_outlined,
-                    color: burgundy,
-                    size: 30,
-                  ),
-                );
-              },
-            ),
-
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 16,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      course.code,
-                      style: const TextStyle(
-                        color: burgundy,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1,
-                      ),
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () {
+        context.push('/courses/${course.id}');
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              width: double.infinity,
+              height: 160,
+              color: const Color(0xFFF8F0F1),
+              child: Image.asset(
+                course.imagePath,
+                width: double.infinity,
+                height: 160,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Center(
+                    child: Icon(
+                      Icons.image_not_supported_outlined,
+                      color: burgundy,
+                      size: 30,
                     ),
-
-                    const SizedBox(height: 6),
-
-                    Text(
-                      course.title,
-                      style: GoogleFonts.playfairDisplay(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                        color: burgundy,
-                      ),
-                    ),
-
-                    const SizedBox(height: 6),
-
-                    Text(
-                      '${course.duration} • ${course.level}',
-                      style: GoogleFonts.lato(
-                        fontSize: 12,
-                        color: Colors.black54,
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
+          ),
 
-            const Padding(
-              padding: EdgeInsets.only(right: 12),
-              child: Icon(
-                Icons.arrow_forward_ios,
-                color: burgundy,
-                size: 15,
-              ),
+          const SizedBox(height: 8),
+
+          Text(
+            course.code.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: burgundy,
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1.1,
             ),
-          ],
-        ),
+          ),
+
+          const SizedBox(height: 4),
+
+          Text(
+            course.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.playfairDisplay(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: burgundy,
+            ),
+          ),
+
+          const SizedBox(height: 4),
+
+          Text(
+            '${course.duration} • ${course.level}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 10,
+              color: Colors.black54,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -296,47 +295,65 @@ class SearchTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(24, 30, 24, 24),
       children: [
         Text(
-          'Find your next lesson',
+          'Discover',
           style: GoogleFonts.playfairDisplay(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
+            fontSize: 30,
+            fontWeight: FontWeight.w600,
             color: burgundy,
           ),
         ),
 
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
 
         const Text(
-          'Explore the available beauty and skincare courses.',
-          style: TextStyle(color: Colors.black54),
+          'Find a lesson to inspire your beauty journey.',
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.black54,
+          ),
         ),
 
-        const SizedBox(height: 24),
+        const SizedBox(height: 28),
 
         TextField(
           decoration: InputDecoration(
             hintText: 'Search courses...',
+            hintStyle: const TextStyle(color: Colors.black45),
             prefixIcon: const Icon(
               Icons.search,
               color: burgundy,
             ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(30),
+            filled: true,
+            fillColor: const Color(0xFFFAF6F6),
+            contentPadding: const EdgeInsets.symmetric(vertical: 16),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(
+                color: Color(0xFFD5B8B2),
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(
+                color: burgundy,
+                width: 1.5,
+              ),
             ),
           ),
           onChanged: (value) {},
         ),
 
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
 
-        const Center(
-          child: Text(
-            'Browse all courses in the Courses tab.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.black54),
+        const Text(
+          'Explore all available lessons in the Courses tab.',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Colors.black54,
+            fontSize: 13,
           ),
         ),
       ],
@@ -400,52 +417,76 @@ class ProfileTab extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const CircleAvatar(
-              radius: 45,
-              backgroundColor: Color(0xFFF3E5E8),
-              child: Icon(
-                Icons.person,
-                size: 48,
-                color: burgundy,
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(
+                vertical: 38,
+                horizontal: 20,
               ),
-            ),
-
-            const SizedBox(height: 20),
-
-            Text(
-              'Welcome!',
-              style: GoogleFonts.playfairDisplay(
-                fontSize: 27,
-                fontWeight: FontWeight.bold,
-                color: burgundy,
-              ),
-            ),
-
-            const SizedBox(height: 8),
-
-            Text(
-              userName,
-              style: GoogleFonts.lato(
-                fontSize: 17,
-                color: Colors.black87,
-              ),
-            ),
-
-            const SizedBox(height: 32),
-
-            SizedBox(
-              width: 180,
-              height: 48,
-              child: OutlinedButton(
-                onPressed: () => _signOut(context),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: burgundy,
-                  side: const BorderSide(color: burgundy),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFAF6F6),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: const Color(0xFFD5B8B2),
                 ),
-                child: const Text('SIGN OUT'),
+              ),
+              child: Column(
+                children: [
+                  const CircleAvatar(
+                    radius: 42,
+                    backgroundColor: Color(0xFFF3E5E8),
+                    child: Icon(
+                      Icons.person_outline,
+                      size: 44,
+                      color: burgundy,
+                    ),
+                  ),
+
+                  const SizedBox(height: 22),
+
+                  Text(
+                    'Welcome!',
+                    style: GoogleFonts.playfairDisplay(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w600,
+                      color: burgundy,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Text(
+                    userName,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: Colors.black87,
+                    ),
+                  ),
+
+                  const SizedBox(height: 28),
+
+                  SizedBox(
+                    width: 180,
+                    height: 46,
+                    child: OutlinedButton(
+                      onPressed: () => _signOut(context),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: burgundy,
+                        side: const BorderSide(color: burgundy),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                      child: const Text(
+                        'SIGN OUT',
+                        style: TextStyle(
+                          letterSpacing: 1.2,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
